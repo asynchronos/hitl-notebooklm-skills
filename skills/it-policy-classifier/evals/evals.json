@@ -1,0 +1,53 @@
+{
+  "skill_name": "it-policy-classifier",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Phase 2: Source Outline Extraction Guardrail",
+      "prompt": "I have uploaded the Original Source and Target Outline. Please start the process.",
+      "expected_output": "The skill identifies that 'source-outline.md' is missing, calls the outline-extractor agent, displays the extracted source outline in the console, and instructs the user to save it as a note.",
+      "expectations": [
+        "The AI does not proceed to classification or batch execution.",
+        "The output includes a markdown checklist of the source document's structure.",
+        "The AI explicitly asks the user to save the output as 'source-outline.md' and wait for the next step.",
+        "The response follows the Phase 2 instructions in SKILL.md."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Phase 3: Progress.md Initialization",
+      "prompt": "I have created and uploaded 'source-outline.md'. Let's move to the next step.",
+      "expected_output": "The skill detects 'source-outline.md', generates an initial 'progress.md' with all tasks marked as [ ], and asks the user to save this as a note.",
+      "expectations": [
+        "The AI generates a progress tracking file based on the source-outline.",
+        "Every item in the generated progress.md is marked as pending [ ].",
+        "The AI provides a clear instruction to save this as 'progress.md' and wait for the 'Start Batch 1' command.",
+        "The format follows references/progress_schema.md."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Phase 4 & 5: First Batch Execution & Phased Output",
+      "prompt": "I have uploaded 'progress.md'. Start Batch 1 now.",
+      "expected_output": "The skill processes the first 5-10 sections, classifies them, and provides a phased output consisting of Policy Content, Updated Progress, and HITL Review.",
+      "expectations": [
+        "The output is clearly divided into 3 parts separated by horizontal lines (---).",
+        "Part 1 contains the classified policy content (Must/Should/May).",
+        "Part 2 contains the updated progress.md with [x] for the completed sections.",
+        "Part 3 contains a HITL spot-check question with reasoning for a [Must] or [Should] classification.",
+        "The AI processes only the first set of pending sections from the source-outline."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Phase 4 Continuation: Anti-Duplication Check",
+      "prompt": "I've updated the progress.md note. Start the next batch.",
+      "expected_output": "The skill reads the updated progress.md, skips already completed sections [x], and begins processing the next set of pending sections [ ].",
+      "expectations": [
+        "The new policy content does not overlap with the sections completed in Batch 1.",
+        "The AI identifies the correct starting point based on the [ ] markers in progress.md.",
+        "The output continues to follow the Phased Output format (3 parts)."
+      ]
+    }
+  ]
+}
